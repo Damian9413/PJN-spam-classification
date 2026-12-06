@@ -3,11 +3,10 @@
 from pathlib import Path
 
 from sklearn.dummy import DummyClassifier
-from sklearn.naive_bayes import MultinomialNB
-from sklearn.pipeline import Pipeline
 
 from src.data_loader import load_dataset, split_dataset
-from src.evaluation import evaluate, save_confusion_matrix
+from src.evaluation import evaluate
+from src.experiment import run_experiment
 from src.preprocessing import TextPreprocessor
 from src.reporting import (
     save_class_distribution_plot,
@@ -16,12 +15,11 @@ from src.reporting import (
     save_split_stats,
     save_vocabulary_size,
 )
-from src.representations import build_bow
 
 DATA_PATH = Path("data") / "SMSSpamCollection"
 RESULTS_DIR = Path("results")
 DATASET_DIR = RESULTS_DIR / "dataset"            # artefakty do rozdziału o zbiorze danych
-CM_DIR = RESULTS_DIR / "confusion_matrices"      # macierze pomyłek (PNG) do archiwum
+CM_DIR = RESULTS_DIR / "confusion_matrices" / "default"   # macierze pomyłek: parametry domyślne
 
 
 def main() -> None:
@@ -48,21 +46,10 @@ def main() -> None:
     dummy.fit(train_df["clean"], train_df["y"])
     print("\nDummy:", evaluate(dummy, test_df["clean"], test_df["y"]))
 
-    # 6. Pierwszy prawdziwy model: Bag-of-Words + Naive Bayes w jednym Pipeline
-    pipeline = Pipeline([
-        ("vectorizer", build_bow()),       # krok 1: tekst -> wektor liczb
-        ("classifier", MultinomialNB()),   # krok 2: wektor -> spam / ham
-    ])
-    pipeline.fit(train_df["clean"], train_df["y"])  # fit TYLKO na treningu
-
-    metrics = evaluate(pipeline, test_df["clean"], test_df["y"])
-    print("\nBoW + MultinomialNB:", metrics)
-
-    save_confusion_matrix(
-        metrics["confusion_matrix"],
-        title="BoW + MultinomialNB",
-        path=CM_DIR / "bow_multinomialnb.png",
-    )
+    # 6. Wszystkie reprezentacje x wszystkie klasyfikatory (parametry domyślne, bez strojenia)
+    results = run_experiment(train_df, test_df, CM_DIR)
+    results.to_csv(RESULTS_DIR / "results_default.csv", index=False)
+    print(results.sort_values("f1", ascending=False).to_string(index=False))
 
 
 if __name__ == "__main__":
