@@ -1,3 +1,16 @@
+# środowisko wirtualne
+.venv/
+
+# cache Pythona
+__pycache__/
+*.pyc
+
+# ustawienia PyCharma
+.idea/
+
+# macOS
+.DS_Store
+
 # dane — polecenie: "Zbioru danych nie dołączajcie"
 data/
 
