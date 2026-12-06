@@ -1,4 +1,5 @@
-# Moduł z gęstymi reprezentacjami tekstu: Word2Vec (średnia) i Doc2Vec.
+# Moduł z gęstymi reprezentacjami tekstu: Word2Vec (średnia), Doc2Vec
+# oraz gotowe (pretrenowane) wektory GloVe ze średnią.
 # Obie klasy mają interfejs scikit-learn (fit / transform), więc zachowują się
 # dokładnie tak jak CountVectorizer czy TfidfVectorizer.
 #
@@ -6,6 +7,7 @@
 # Wyjście: macierz numpy o wymiarach (liczba SMS-ów) x (vector_size).
 
 import numpy as np
+import gensim.downloader as gensim_api
 from gensim.models import Word2Vec
 from gensim.models.doc2vec import Doc2Vec, TaggedDocument
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -90,3 +92,49 @@ class Doc2VecVectorizer(BaseEstimator, TransformerMixin):
         a nie bierzemy z model_.dv. Wtedy trening i test są w tej samej przestrzeni.
         """
         return np.vstack([self.model_.infer_vector(tokens) for tokens in _tokenize(X)])
+
+
+# Pamięć podręczna gotowych modeli: wczytujemy każdy tylko raz na uruchomienie
+# (wczytanie GloVe trwa kilkanaście sekund, a pierwsze uruchomienie pobiera ~128 MB
+# do folderu ~/gensim-data — poza repozytorium).
+_PRETRAINED_CACHE: dict = {}
+
+
+def load_pretrained(name: str):
+    """Wczytuje gotowe wektory słów z gensim-data (KeyedVectors)."""
+    if name not in _PRETRAINED_CACHE:
+        _PRETRAINED_CACHE[name] = gensim_api.load(name)
+    return _PRETRAINED_CACHE[name]
+
+
+class PretrainedMeanVectorizer(BaseEstimator, TransformerMixin):
+    """Gotowe wektory słów (np. GloVe) + średnia.
+
+    W odróżnieniu od Word2Vec niczego nie uczymy: wektory słów zostały wyuczone
+    wcześniej na dużym korpusie (GloVe 100d: Wikipedia + Gigaword, 6 mld tokenów,
+    słownik 400 tys. słów, same małe litery). fit() tylko wczytuje model.
+    """
+
+    def __init__(self, model_name="glove-wiki-gigaword-100"):
+        self.model_name = model_name
+
+    def fit(self, X, y=None):
+        self.kv_ = load_pretrained(self.model_name)   # KeyedVectors: słowo -> wektor
+        self.vector_size_ = self.kv_.vector_size
+        return self
+
+    def transform(self, X) -> np.ndarray:
+        return np.vstack([self._average(tokens) for tokens in _tokenize(X)])
+
+    def _average(self, tokens: list[str]) -> np.ndarray:
+        """Średnia wektorów słów obecnych w słowniku GloVe; zera, gdy brak takich słów."""
+        known = [token for token in tokens if token in self.kv_.key_to_index]
+        if not known:
+            return np.zeros(self.vector_size_)
+        return self.kv_[known].mean(axis=0)
+
+    def coverage(self, X) -> float:
+        """Jaki odsetek tokenów ma wektor w GloVe (do sprawozdania)."""
+        tokens = [token for text_tokens in _tokenize(X) for token in text_tokens]
+        known = sum(token in self.kv_.key_to_index for token in tokens)
+        return known / max(len(tokens), 1)

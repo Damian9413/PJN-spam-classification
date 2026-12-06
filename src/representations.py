@@ -7,14 +7,14 @@ from typing import Callable
 
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
-from src.embeddings import Doc2VecVectorizer, Word2VecVectorizer
+from src.embeddings import Doc2VecVectorizer, PretrainedMeanVectorizer, Word2VecVectorizer
 
 
 @dataclass(frozen=True)
 class Representation:
     """Opis reprezentacji: jak ją zbudować i czy daje wektory gęste."""
     build: Callable[[], object]   # funkcja bez argumentów, zwraca nowy wektoryzator
-    dense: bool                   # False = rzadka (BoW, TF-IDF, TF-IDF znakowy), True = gęsta (Word2Vec, Doc2Vec)
+    dense: bool                   # False = rzadka (BoW, TF-IDF, TF-IDF znakowy), True = gęsta (Word2Vec, Doc2Vec, GloVe)
 
 
 def build_bow() -> CountVectorizer:
@@ -49,6 +49,11 @@ def build_doc2vec() -> Doc2VecVectorizer:
     return Doc2VecVectorizer(vector_size=100, min_count=2, epochs=40, dm=0)
 
 
+def build_glove() -> PretrainedMeanVectorizer:
+    """Gotowe wektory GloVe (100 wymiarów) + średnia wektorów słów."""
+    return PretrainedMeanVectorizer(model_name="glove-wiki-gigaword-100")
+
+
 # Rejestr reprezentacji (poziom 5.0: 6 reprezentacji, w tym co najmniej jedna gotowa)
 REPRESENTATIONS: dict[str, Representation] = {
     "BoW": Representation(build=build_bow, dense=False),
@@ -56,4 +61,5 @@ REPRESENTATIONS: dict[str, Representation] = {
     "TF-IDF-char": Representation(build=build_tfidf_char, dense=False),
     "Word2Vec": Representation(build=build_word2vec, dense=True),
     "Doc2Vec": Representation(build=build_doc2vec, dense=True),
+    "GloVe": Representation(build=build_glove, dense=True),
 }
