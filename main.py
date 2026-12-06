@@ -2,6 +2,12 @@
 
 from pathlib import Path
 
+import matplotlib
+# Backend "Agg" tylko zapisuje wykresy do plików, bez okien. Domyślny na Windowsie
+# TkAgg wywraca program ("main thread is not in main loop", Tcl_AsyncDelete), gdy
+# joblib/Optuna liczą równolegle, a stare figury sprzątane są z innego wątku.
+matplotlib.use("Agg")   # musi być PRZED importem pyplot (także w modułach src/)
+
 import pandas as pd
 
 from sklearn.dummy import DummyClassifier

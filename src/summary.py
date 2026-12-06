@@ -1,8 +1,9 @@
 # Moduł tworzący ZBIORCZE artefakty do sprawozdania z pliku results/results.csv:
 #   - tabela wyników: reprezentacja x klasyfikator x metoda strojenia (accuracy, F1),
 #   - tabela wybranych hiperparametrów,
-#   - mapa cieplna F1 (jeden rysunek, trzy panele: default / random / grid),
-#   - siatka 4 x 5 macierzy pomyłek dla każdej metody strojenia.
+#   - porównanie metod strojenia (średnie F1, czas, liczba sprawdzonych zestawów),
+#   - mapa cieplna F1 (jeden rysunek, cztery panele: default / random / grid / optuna),
+#   - siatka 6 x 7 macierzy pomyłek dla każdej metody strojenia.
 # Nie uczy żadnych modeli — tylko czyta gotowe wyniki.
 
 from pathlib import Path
@@ -16,10 +17,15 @@ from src.classifiers import CLASSIFIERS
 from src.representations import REPRESENTATIONS
 
 # Kolejność wierszy i kolumn taka jak w rejestrach (a nie alfabetyczna)
-REP_ORDER = list(REPRESENTATIONS)          # ["BoW", "TF-IDF", "Word2Vec", "Doc2Vec"]
+REP_ORDER = list(REPRESENTATIONS)          # ["BoW", "TF-IDF", "TF-IDF-char", ...]
 CLF_ORDER = list(CLASSIFIERS)              # ["NaiveBayes", "LogReg", ...]
-METHOD_ORDER = ["default", "random", "grid"]
-METHOD_LABELS = {"default": "domyślne", "random": "random search", "grid": "grid search"}
+METHOD_ORDER = ["default", "random", "grid", "optuna"]
+METHOD_LABELS = {
+    "default": "domyślne",
+    "random": "random search",
+    "grid": "grid search",
+    "optuna": "Optuna",
+}
 
 
 def save_results_table(results: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
@@ -27,7 +33,7 @@ def save_results_table(results: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
     kolumny = accuracy i F1 dla każdej metody strojenia."""
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # pivot: z "długiej" tabeli (60 wierszy) robimy "szeroką" (20 wierszy)
+    # pivot: z "długiej" tabeli (168 wierszy) robimy "szeroką" (42 wiersze)
     table = results.pivot_table(
         index=["representation", "classifier"],
         columns="tuning",
@@ -48,7 +54,7 @@ def save_results_table(results: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
 
 
 def save_best_params(results: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
-    """Tabela hiperparametrów wybranych przez random i grid search."""
+    """Tabela hiperparametrów wybranych przez random search, grid search i Optunę."""
     out_dir.mkdir(parents=True, exist_ok=True)
     tuned = results[results["tuning"] != "default"]
     params = tuned[["tuning", "representation", "classifier", "cv_f1", "f1", "best_params"]]
@@ -56,18 +62,52 @@ def save_best_params(results: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
     return params
 
 
+def save_tuning_comparison(results: pd.DataFrame, out_dir: Path) -> pd.DataFrame:
+    """Porównanie metod strojenia: średnie F1 (CV i test), łączny czas, liczba zestawów."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    comparison = results.groupby("tuning").agg(
+        mean_test_f1=("f1", "mean"),
+        median_test_f1=("f1", "median"),
+        max_test_f1=("f1", "max"),
+        mean_cv_f1=("cv_f1", "mean"),            # dla "default" brak CV -> NaN
+        total_seconds=("fit_seconds", "sum"),
+        candidates_per_pair=("n_candidates", "mean"),
+    ).reindex(METHOD_ORDER).round(3)
+
+    # Ile razy dana metoda dała najlepsze F1 na teście dla pary (remisy liczą się każdej)
+    wide = results.pivot_table(index=["representation", "classifier"],
+                               columns="tuning", values="f1")
+    best = wide.eq(wide.max(axis=1), axis=0).sum()
+    comparison["wins"] = best.reindex(METHOD_ORDER)
+
+    comparison.to_csv(out_dir / "tuning_comparison.csv")
+
+    # Średnie F1 na reprezentację dla każdej metody (tabela do sprawozdania)
+    per_rep = results.pivot_table(index="representation", columns="tuning", values="f1")
+    per_rep = per_rep.reindex(index=REP_ORDER, columns=METHOD_ORDER).round(3)
+    per_rep.to_csv(out_dir / "mean_f1_per_representation.csv")
+
+    per_clf = results.pivot_table(index="classifier", columns="tuning", values="f1")
+    per_clf = per_clf.reindex(index=CLF_ORDER, columns=METHOD_ORDER).round(3)
+    per_clf.to_csv(out_dir / "mean_f1_per_classifier.csv")
+    return comparison
+
+
 def save_f1_heatmap(results: pd.DataFrame, out_dir: Path) -> None:
     """Mapa cieplna F1 (reprezentacja x klasyfikator), osobny panel na metodę strojenia."""
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    fig, axes = plt.subplots(1, len(METHOD_ORDER), figsize=(15, 4), sharey=True)
-    for ax, method in zip(axes, METHOD_ORDER):
+    # Siatka 2 x 2 paneli (4 metody); vmin wspólne, dopasowane do najsłabszego wyniku
+    vmin = max(0.5, np.floor(results["f1"].min() * 20) / 20)   # zaokrąglone w dół do 0.05
+    fig, axes = plt.subplots(2, 2, figsize=(16, 11))
+    for ax, method in zip(axes.flat, METHOD_ORDER):
         part = results[results["tuning"] == method]
         grid = part.pivot(index="representation", columns="classifier", values="f1")
         grid = grid.reindex(index=REP_ORDER, columns=CLF_ORDER)
 
         # vmin/vmax wspólne dla wszystkich paneli, żeby kolory dało się porównać
-        image = ax.imshow(grid.values, cmap="Blues", vmin=0.75, vmax=0.95)
+        image = ax.imshow(grid.values, cmap="Blues", vmin=vmin, vmax=0.95)
         ax.set_xticks(range(len(CLF_ORDER)), CLF_ORDER, rotation=30, ha="right")
         ax.set_yticks(range(len(REP_ORDER)), REP_ORDER)
         ax.set_title(f"F1 — {METHOD_LABELS[method]}")
@@ -79,13 +119,14 @@ def save_f1_heatmap(results: pd.DataFrame, out_dir: Path) -> None:
                 color = "white" if value > 0.9 else "black"   # czytelność na ciemnym tle
                 ax.text(j, i, f"{value:.3f}", ha="center", va="center", color=color, fontsize=9)
 
-    fig.colorbar(image, ax=axes, shrink=0.8, label="F1 (spam)")
+    fig.subplots_adjust(hspace=0.35)   # odstęp, żeby podpisy osi nie nachodziły na tytuły
+    fig.colorbar(image, ax=axes, shrink=0.6, label="F1 (spam)")
     fig.savefig(out_dir / "f1_heatmap.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
 def save_confusion_grid(results: pd.DataFrame, method: str, out_dir: Path) -> None:
-    """Jeden rysunek z 20 macierzami pomyłek (4 reprezentacje x 5 klasyfikatorów)."""
+    """Jeden rysunek z 42 macierzami pomyłek (6 reprezentacji x 7 klasyfikatorów)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     part = results[results["tuning"] == method].set_index(["representation", "classifier"])
 
@@ -103,7 +144,7 @@ def save_confusion_grid(results: pd.DataFrame, method: str, out_dir: Path) -> No
                 ax=ax, cmap="Blues", colorbar=False
             )
             ax.set_title(f"{rep_name} + {clf_name}\nF1 = {row['f1']:.3f}", fontsize=9)
-            ax.set_xlabel("")   # bez powtarzania podpisów osi w każdej z 20 komórek
+            ax.set_xlabel("")   # bez powtarzania podpisów osi w każdej z 42 komórek
             ax.set_ylabel("")
 
     fig.supxlabel("Przewidziana klasa")

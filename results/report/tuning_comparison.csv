@@ -1,0 +1,5 @@
+tuning,mean_test_f1,median_test_f1,max_test_f1,mean_cv_f1,total_seconds,candidates_per_pair,wins
+default,0.862,0.912,0.951,,27.07,1.0,11
+random,0.902,0.921,0.959,0.915,771.44,20.0,16
+grid,0.9,0.924,0.954,0.912,403.53,14.643,11
+optuna,0.904,0.921,0.962,0.916,942.34,30.0,26

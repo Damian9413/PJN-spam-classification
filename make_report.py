@@ -5,6 +5,12 @@
 
 from pathlib import Path
 
+import matplotlib
+# Backend "Agg" tylko zapisuje wykresy do plików, bez okien. Domyślny na Windowsie
+# TkAgg wywraca program ("main thread is not in main loop", Tcl_AsyncDelete), gdy
+# joblib/Optuna liczą równolegle, a stare figury sprzątane są z innego wątku.
+matplotlib.use("Agg")   # musi być PRZED importem pyplot (także w modułach src/)
+
 import pandas as pd
 
 from src.summary import (
@@ -13,6 +19,7 @@ from src.summary import (
     save_confusion_grid,
     save_f1_heatmap,
     save_results_table,
+    save_tuning_comparison,
 )
 
 RESULTS_DIR = Path("results")
@@ -24,6 +31,10 @@ def main() -> None:
 
     table = save_results_table(results, REPORT_DIR)
     print(table.to_string())
+
+    comparison = save_tuning_comparison(results, REPORT_DIR)
+    print("\nPorównanie metod strojenia:")
+    print(comparison.to_string())
 
     save_best_params(results, REPORT_DIR)
     save_f1_heatmap(results, REPORT_DIR)

@@ -1,61 +1,169 @@
 tuning,representation,classifier,accuracy,precision,recall,f1,TN,FP,FN,TP,cv_f1,best_params,n_candidates,fit_seconds
-default,BoW,NaiveBayes,0.98,0.944,0.906,0.925,958,8,14,135,,,1,0.02
-default,BoW,LogReg,0.984,0.978,0.899,0.937,963,3,15,134,,,1,0.02
-default,BoW,LinearSVC,0.985,0.993,0.893,0.94,965,1,16,133,,,1,0.04
-default,BoW,SVC_RBF,0.982,1.0,0.866,0.928,966,0,20,129,,,1,0.34
-default,BoW,RandomForest,0.979,0.992,0.852,0.917,965,1,22,127,,,1,0.33
-default,TF-IDF,NaiveBayes,0.97,1.0,0.779,0.875,966,0,33,116,,,1,0.03
-default,TF-IDF,LogReg,0.972,0.883,0.913,0.898,948,18,13,136,,,1,0.04
-default,TF-IDF,LinearSVC,0.983,0.964,0.906,0.934,961,5,14,135,,,1,0.04
-default,TF-IDF,SVC_RBF,0.982,0.992,0.872,0.929,965,1,19,130,,,1,0.81
-default,TF-IDF,RandomForest,0.982,1.0,0.866,0.928,966,0,20,129,,,1,0.46
-default,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,,,1,0.0
-default,Word2Vec,LogReg,0.964,0.826,0.926,0.873,937,29,11,138,,,1,0.01
-default,Word2Vec,LinearSVC,0.965,0.835,0.919,0.875,939,27,12,137,,,1,0.03
-default,Word2Vec,SVC_RBF,0.98,0.938,0.913,0.925,957,9,13,136,,,1,0.05
-default,Word2Vec,RandomForest,0.984,0.971,0.906,0.938,962,4,14,135,,,1,0.91
-default,Doc2Vec,NaiveBayes,0.938,0.727,0.859,0.788,918,48,21,128,,,1,0.0
-default,Doc2Vec,LogReg,0.967,0.85,0.913,0.88,942,24,13,136,,,1,0.01
-default,Doc2Vec,LinearSVC,0.965,0.848,0.899,0.873,942,24,15,134,,,1,0.03
-default,Doc2Vec,SVC_RBF,0.981,0.964,0.893,0.927,961,5,16,133,,,1,0.09
-default,Doc2Vec,RandomForest,0.978,0.963,0.872,0.915,961,5,19,130,,,1,1.08
-random,BoW,NaiveBayes,0.982,0.951,0.913,0.932,959,7,13,136,0.942,"{'classifier__alpha': np.float64(0.15702970884055384), 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1)}",20,2.0
-random,BoW,LogReg,0.982,0.992,0.872,0.929,965,1,19,130,0.945,"{'classifier__C': np.float64(11.462107403425028), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,0.53
-random,BoW,LinearSVC,0.984,1.0,0.879,0.936,966,0,18,131,0.946,"{'classifier__C': np.float64(0.2801635158716261), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,0.62
-random,BoW,SVC_RBF,0.981,1.0,0.859,0.924,966,0,21,128,0.938,"{'classifier__C': np.float64(67.96578090758145), 'classifier__gamma': np.float64(0.0012087541473056963), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,5.13
-random,BoW,RandomForest,0.979,1.0,0.846,0.916,966,0,23,126,0.943,"{'classifier__max_depth': 50, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 370, 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 2)}",20,6.29
-random,TF-IDF,NaiveBayes,0.982,0.964,0.899,0.931,961,5,15,134,0.949,"{'classifier__alpha': np.float64(0.008200518402245833), 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",20,0.41
-random,TF-IDF,LogReg,0.981,0.951,0.906,0.928,959,7,14,135,0.947,"{'classifier__C': np.float64(26.373339933815235), 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 2)}",20,0.45
-random,TF-IDF,LinearSVC,0.986,0.978,0.913,0.944,963,3,13,136,0.944,"{'classifier__C': np.float64(2.1368329072358767), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,0.46
-random,TF-IDF,SVC_RBF,0.984,0.985,0.893,0.937,964,2,16,133,0.948,"{'classifier__C': np.float64(11.400863701127316), 'classifier__gamma': np.float64(0.23423849847112907), 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 1)}",20,6.16
-random,TF-IDF,RandomForest,0.985,1.0,0.886,0.94,966,0,17,132,0.948,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 202, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",20,6.32
-random,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,0.884,{'classifier__var_smoothing': np.float64(9.915644566638397e-08)},20,0.24
-random,Word2Vec,LogReg,0.965,0.835,0.919,0.875,939,27,12,137,0.892,{'classifier__C': np.float64(0.0195172246414495)},20,0.35
-random,Word2Vec,LinearSVC,0.964,0.826,0.926,0.873,937,29,11,138,0.884,{'classifier__C': np.float64(0.03148911647956861)},20,0.44
-random,Word2Vec,SVC_RBF,0.985,0.993,0.893,0.94,965,1,16,133,0.955,"{'classifier__C': np.float64(1.4742753159914666), 'classifier__gamma': np.float64(0.029204338471814112)}",20,3.88
-random,Word2Vec,RandomForest,0.978,0.925,0.906,0.915,955,11,14,135,0.949,"{'classifier__max_depth': 50, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 269}",20,23.38
-random,Doc2Vec,NaiveBayes,0.939,0.731,0.859,0.79,919,47,21,128,0.776,{'classifier__var_smoothing': np.float64(0.004033800832600388)},20,0.23
-random,Doc2Vec,LogReg,0.969,0.865,0.906,0.885,945,21,14,135,0.906,{'classifier__C': np.float64(0.012674255898937233)},20,0.27
-random,Doc2Vec,LinearSVC,0.968,0.865,0.899,0.882,945,21,15,134,0.897,{'classifier__C': np.float64(0.016480446427978974)},20,0.47
-random,Doc2Vec,SVC_RBF,0.981,0.957,0.899,0.927,960,6,15,134,0.935,"{'classifier__C': np.float64(23.423849847112887), 'classifier__gamma': np.float64(0.0015339162591163618)}",20,3.91
-random,Doc2Vec,RandomForest,0.979,0.963,0.879,0.919,961,5,18,131,0.934,"{'classifier__max_depth': 20, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 260}",20,29.05
-grid,BoW,NaiveBayes,0.985,0.971,0.913,0.941,962,4,13,136,0.95,"{'classifier__alpha': 0.5, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",16,0.43
-grid,BoW,LogReg,0.982,0.992,0.872,0.929,965,1,19,130,0.947,"{'classifier__C': 10, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",16,0.44
-grid,BoW,LinearSVC,0.984,1.0,0.879,0.936,966,0,18,131,0.943,"{'classifier__C': 0.1, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",16,0.89
-grid,BoW,SVC_RBF,0.981,1.0,0.859,0.924,966,0,21,128,0.938,"{'classifier__C': 10, 'classifier__gamma': 'scale', 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",36,12.06
-grid,BoW,RandomForest,0.981,1.0,0.859,0.924,966,0,21,128,0.941,"{'classifier__max_depth': None, 'classifier__n_estimators': 300, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",16,6.82
-grid,TF-IDF,NaiveBayes,0.982,0.964,0.899,0.931,961,5,15,134,0.949,"{'classifier__alpha': 0.01, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",16,0.42
-grid,TF-IDF,LogReg,0.981,0.951,0.906,0.928,959,7,14,135,0.944,"{'classifier__C': 10, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",16,0.49
-grid,TF-IDF,LinearSVC,0.981,0.964,0.893,0.927,961,5,16,133,0.951,"{'classifier__C': 10, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",16,0.75
-grid,TF-IDF,SVC_RBF,0.982,0.985,0.879,0.929,964,2,18,131,0.95,"{'classifier__C': 100, 'classifier__gamma': 0.1, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1)}",36,11.97
-grid,TF-IDF,RandomForest,0.984,1.0,0.879,0.936,966,0,18,131,0.944,"{'classifier__max_depth': None, 'classifier__n_estimators': 300, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",16,6.48
-grid,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,0.884,{'classifier__var_smoothing': 1e-09},4,0.18
-grid,Word2Vec,LogReg,0.964,0.826,0.926,0.873,937,29,11,138,0.889,{'classifier__C': 1},4,0.18
-grid,Word2Vec,LinearSVC,0.965,0.831,0.926,0.876,938,28,11,138,0.883,{'classifier__C': 0.1},4,0.24
-grid,Word2Vec,SVC_RBF,0.985,0.985,0.899,0.94,964,2,15,134,0.953,"{'classifier__C': 10, 'classifier__gamma': 'scale'}",9,2.08
-grid,Word2Vec,RandomForest,0.983,0.964,0.906,0.934,961,5,14,135,0.946,"{'classifier__max_depth': None, 'classifier__n_estimators': 300}",4,6.9
-grid,Doc2Vec,NaiveBayes,0.938,0.727,0.859,0.788,918,48,21,128,0.774,{'classifier__var_smoothing': 0.001},4,0.16
-grid,Doc2Vec,LogReg,0.97,0.871,0.906,0.888,946,20,14,135,0.898,{'classifier__C': 0.1},4,0.17
-grid,Doc2Vec,LinearSVC,0.966,0.854,0.899,0.876,943,23,15,134,0.896,{'classifier__C': 0.01},4,0.23
-grid,Doc2Vec,SVC_RBF,0.981,0.964,0.893,0.927,961,5,16,133,0.943,"{'classifier__C': 1, 'classifier__gamma': 'scale'}",9,2.16
-grid,Doc2Vec,RandomForest,0.979,0.963,0.879,0.919,961,5,18,131,0.935,"{'classifier__max_depth': None, 'classifier__n_estimators': 300}",4,8.32
+default,BoW,NaiveBayes,0.98,0.944,0.906,0.925,958,8,14,135,,,1,0.05
+default,BoW,LogReg,0.984,0.978,0.899,0.937,963,3,15,134,,,1,0.06
+default,BoW,LinearSVC,0.985,0.993,0.893,0.94,965,1,16,133,,,1,0.07
+default,BoW,SVC_RBF,0.982,1.0,0.866,0.928,966,0,20,129,,,1,0.59
+default,BoW,RandomForest,0.979,0.992,0.852,0.917,965,1,22,127,,,1,0.95
+default,BoW,kNN,0.914,1.0,0.356,0.525,966,0,96,53,,,1,0.04
+default,BoW,ExtraTrees,0.974,1.0,0.805,0.892,966,0,29,120,,,1,1.36
+default,TF-IDF,NaiveBayes,0.97,1.0,0.779,0.875,966,0,33,116,,,1,0.09
+default,TF-IDF,LogReg,0.972,0.883,0.913,0.898,948,18,13,136,,,1,0.12
+default,TF-IDF,LinearSVC,0.983,0.964,0.906,0.934,961,5,14,135,,,1,0.11
+default,TF-IDF,SVC_RBF,0.982,0.992,0.872,0.929,965,1,19,130,,,1,1.29
+default,TF-IDF,RandomForest,0.982,1.0,0.866,0.928,966,0,20,129,,,1,1.3
+default,TF-IDF,kNN,0.901,1.0,0.262,0.415,966,0,110,39,,,1,0.11
+default,TF-IDF,ExtraTrees,0.978,1.0,0.832,0.908,966,0,25,124,,,1,1.76
+default,TF-IDF-char,NaiveBayes,0.972,0.976,0.812,0.886,963,3,28,121,,,1,0.3
+default,TF-IDF-char,LogReg,0.978,0.931,0.899,0.915,956,10,15,134,,,1,0.44
+default,TF-IDF-char,LinearSVC,0.987,1.0,0.906,0.951,966,0,14,135,,,1,0.43
+default,TF-IDF-char,SVC_RBF,0.984,1.0,0.879,0.936,966,0,18,131,,,1,4.19
+default,TF-IDF-char,RandomForest,0.987,1.0,0.899,0.947,966,0,15,134,,,1,1.8
+default,TF-IDF-char,kNN,0.908,1.0,0.309,0.472,966,0,103,46,,,1,0.36
+default,TF-IDF-char,ExtraTrees,0.983,1.0,0.872,0.932,966,0,19,130,,,1,3.04
+default,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,,,1,0.02
+default,Word2Vec,LogReg,0.964,0.826,0.926,0.873,937,29,11,138,,,1,0.04
+default,Word2Vec,LinearSVC,0.965,0.835,0.919,0.875,939,27,12,137,,,1,0.06
+default,Word2Vec,SVC_RBF,0.98,0.938,0.913,0.925,957,9,13,136,,,1,0.11
+default,Word2Vec,RandomForest,0.983,0.964,0.906,0.934,961,5,14,135,,,1,1.73
+default,Word2Vec,kNN,0.981,0.957,0.899,0.927,960,6,15,134,,,1,0.01
+default,Word2Vec,ExtraTrees,0.984,0.985,0.893,0.937,964,2,16,133,,,1,0.58
+default,Doc2Vec,NaiveBayes,0.937,0.723,0.859,0.785,917,49,21,128,,,1,0.02
+default,Doc2Vec,LogReg,0.97,0.866,0.913,0.889,945,21,13,136,,,1,0.04
+default,Doc2Vec,LinearSVC,0.967,0.859,0.899,0.879,944,22,15,134,,,1,0.06
+default,Doc2Vec,SVC_RBF,0.982,0.964,0.899,0.931,961,5,15,134,,,1,0.29
+default,Doc2Vec,RandomForest,0.979,0.97,0.872,0.919,962,4,19,130,,,1,2.06
+default,Doc2Vec,kNN,0.972,0.984,0.805,0.886,964,2,29,120,,,1,0.01
+default,Doc2Vec,ExtraTrees,0.981,1.0,0.859,0.924,966,0,21,128,,,1,0.6
+default,GloVe,NaiveBayes,0.902,0.592,0.866,0.703,877,89,20,129,,,1,0.02
+default,GloVe,LogReg,0.92,0.639,0.926,0.756,888,78,11,138,,,1,0.04
+default,GloVe,LinearSVC,0.917,0.63,0.926,0.75,885,81,11,138,,,1,0.06
+default,GloVe,SVC_RBF,0.98,0.944,0.906,0.925,958,8,14,135,,,1,0.17
+default,GloVe,RandomForest,0.97,1.0,0.772,0.871,966,0,34,115,,,1,2.0
+default,GloVe,kNN,0.953,0.794,0.879,0.834,932,34,18,131,,,1,0.01
+default,GloVe,ExtraTrees,0.965,1.0,0.738,0.849,966,0,39,110,,,1,0.68
+random,BoW,NaiveBayes,0.982,0.951,0.913,0.932,959,7,13,136,0.942,"{'classifier__alpha': np.float64(0.15702970884055384), 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1)}",20,10.78
+random,BoW,LogReg,0.982,0.992,0.872,0.929,965,1,19,130,0.945,"{'classifier__C': np.float64(11.462107403425028), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,2.37
+random,BoW,LinearSVC,0.984,1.0,0.879,0.936,966,0,18,131,0.946,"{'classifier__C': np.float64(0.2801635158716261), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,2.62
+random,BoW,SVC_RBF,0.981,1.0,0.859,0.924,966,0,21,128,0.938,"{'classifier__C': np.float64(67.96578090758145), 'classifier__gamma': np.float64(0.0012087541473056963), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,10.08
+random,BoW,RandomForest,0.979,1.0,0.846,0.916,966,0,23,126,0.943,"{'classifier__max_depth': 50, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 370, 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 2)}",20,16.14
+random,BoW,kNN,0.973,0.984,0.812,0.89,964,2,28,121,0.9,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 2, 'classifier__weights': 'distance', 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,2.0
+random,BoW,ExtraTrees,0.978,0.963,0.872,0.915,961,5,19,130,0.938,"{'classifier__max_depth': 100, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 249, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",20,26.58
+random,TF-IDF,NaiveBayes,0.982,0.964,0.899,0.931,961,5,15,134,0.949,"{'classifier__alpha': np.float64(0.008200518402245833), 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",20,2.23
+random,TF-IDF,LogReg,0.981,0.951,0.906,0.928,959,7,14,135,0.947,"{'classifier__C': np.float64(26.373339933815235), 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 2)}",20,2.2
+random,TF-IDF,LinearSVC,0.986,0.978,0.913,0.944,963,3,13,136,0.944,"{'classifier__C': np.float64(2.1368329072358767), 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",20,1.97
+random,TF-IDF,SVC_RBF,0.984,0.985,0.893,0.937,964,2,16,133,0.948,"{'classifier__C': np.float64(11.400863701127316), 'classifier__gamma': np.float64(0.23423849847112907), 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 1)}",20,12.89
+random,TF-IDF,RandomForest,0.985,1.0,0.886,0.94,966,0,17,132,0.948,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 1, 'classifier__n_estimators': 202, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",20,16.3
+random,TF-IDF,kNN,0.976,0.969,0.846,0.903,962,4,23,126,0.896,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 6, 'classifier__weights': 'distance', 'vectorizer__min_df': 4, 'vectorizer__ngram_range': (1, 2)}",20,3.64
+random,TF-IDF,ExtraTrees,0.978,0.984,0.846,0.91,964,2,23,126,0.943,"{'classifier__max_depth': 100, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 249, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",20,30.45
+random,TF-IDF-char,NaiveBayes,0.983,0.945,0.926,0.936,958,8,11,138,0.95,"{'classifier__alpha': np.float64(0.06358358856676251), 'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 5)}",20,9.06
+random,TF-IDF-char,LogReg,0.989,0.986,0.933,0.959,964,2,10,139,0.959,"{'classifier__C': np.float64(26.080600945523653), 'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 4)}",20,6.42
+random,TF-IDF-char,LinearSVC,0.988,1.0,0.913,0.954,966,0,13,136,0.963,"{'classifier__C': np.float64(0.8471801418819978), 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (2, 4)}",20,5.89
+random,TF-IDF-char,SVC_RBF,0.987,1.0,0.906,0.951,966,0,14,135,0.963,"{'classifier__C': np.float64(24.400607090817502), 'classifier__gamma': np.float64(0.06071989493441298), 'vectorizer__min_df': 3, 'vectorizer__ngram_range': (2, 5)}",20,129.46
+random,TF-IDF-char,RandomForest,0.988,0.993,0.919,0.955,965,1,12,137,0.954,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 2, 'classifier__n_estimators': 121, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (2, 4)}",20,60.86
+random,TF-IDF-char,kNN,0.977,0.977,0.846,0.906,963,3,23,126,0.924,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 2, 'classifier__weights': 'distance', 'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 4)}",20,12.18
+random,TF-IDF-char,ExtraTrees,0.988,1.0,0.913,0.954,966,0,13,136,0.953,"{'classifier__max_depth': 100, 'classifier__min_samples_leaf': 2, 'classifier__n_estimators': 314, 'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 4)}",20,69.38
+random,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,0.884,{'classifier__var_smoothing': np.float64(9.915644566638397e-08)},20,0.81
+random,Word2Vec,LogReg,0.965,0.835,0.919,0.875,939,27,12,137,0.892,{'classifier__C': np.float64(0.0195172246414495)},20,1.25
+random,Word2Vec,LinearSVC,0.964,0.826,0.926,0.873,937,29,11,138,0.884,{'classifier__C': np.float64(0.03148911647956861)},20,2.17
+random,Word2Vec,SVC_RBF,0.985,0.993,0.893,0.94,965,1,16,133,0.955,"{'classifier__C': np.float64(1.4742753159914666), 'classifier__gamma': np.float64(0.029204338471814112)}",20,14.95
+random,Word2Vec,RandomForest,0.979,0.938,0.906,0.922,957,9,14,135,0.949,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 2, 'classifier__n_estimators': 393}",20,61.77
+random,Word2Vec,kNN,0.981,0.964,0.893,0.927,961,5,16,133,0.942,"{'classifier__metric': 'euclidean', 'classifier__n_neighbors': 11, 'classifier__weights': 'distance'}",20,1.78
+random,Word2Vec,ExtraTrees,0.984,0.971,0.906,0.938,962,4,14,135,0.95,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 249}",20,27.54
+random,Doc2Vec,NaiveBayes,0.939,0.731,0.859,0.79,919,47,21,128,0.776,{'classifier__var_smoothing': np.float64(0.005744851636320428)},20,0.61
+random,Doc2Vec,LogReg,0.969,0.865,0.906,0.885,945,21,14,135,0.906,{'classifier__C': np.float64(0.012674255898937233)},20,0.85
+random,Doc2Vec,LinearSVC,0.967,0.854,0.906,0.879,943,23,14,135,0.899,{'classifier__C': np.float64(0.004207988669606638)},20,1.83
+random,Doc2Vec,SVC_RBF,0.982,0.957,0.906,0.931,960,6,14,135,0.937,"{'classifier__C': np.float64(23.423849847112887), 'classifier__gamma': np.float64(0.0015339162591163618)}",20,14.59
+random,Doc2Vec,RandomForest,0.979,0.963,0.879,0.919,961,5,18,131,0.937,"{'classifier__max_depth': 100, 'classifier__min_samples_leaf': 2, 'classifier__n_estimators': 121}",20,61.29
+random,Doc2Vec,kNN,0.979,0.992,0.852,0.917,965,1,22,127,0.914,"{'classifier__metric': 'euclidean', 'classifier__n_neighbors': 2, 'classifier__weights': 'distance'}",20,1.16
+random,Doc2Vec,ExtraTrees,0.979,0.963,0.879,0.919,961,5,18,131,0.943,"{'classifier__max_depth': None, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 234}",20,29.02
+random,GloVe,NaiveBayes,0.901,0.589,0.866,0.701,876,90,20,129,0.732,{'classifier__var_smoothing': np.float64(0.0004566054873446125)},20,0.87
+random,GloVe,LogReg,0.916,0.624,0.926,0.746,883,83,11,138,0.753,{'classifier__C': np.float64(0.08260808399079603)},20,1.14
+random,GloVe,LinearSVC,0.917,0.63,0.926,0.75,885,81,11,138,0.751,{'classifier__C': np.float64(0.12561043700013558)},20,1.9
+random,GloVe,SVC_RBF,0.984,0.985,0.893,0.937,964,2,16,133,0.94,"{'classifier__C': np.float64(5.342937261279771), 'classifier__gamma': np.float64(0.014618962793704957)}",20,19.44
+random,GloVe,RandomForest,0.97,0.975,0.792,0.874,963,3,31,118,0.891,"{'classifier__max_depth': 20, 'classifier__min_samples_leaf': 2, 'classifier__n_estimators': 364}",20,69.9
+random,GloVe,kNN,0.97,0.871,0.906,0.888,946,20,14,135,0.894,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 3, 'classifier__weights': 'distance'}",20,1.69
+random,GloVe,ExtraTrees,0.973,0.992,0.805,0.889,965,1,29,120,0.903,"{'classifier__max_depth': 100, 'classifier__min_samples_leaf': 3, 'classifier__n_estimators': 343}",20,23.38
+grid,BoW,NaiveBayes,0.985,0.971,0.913,0.941,962,4,13,136,0.95,"{'classifier__alpha': 0.5, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",16,1.09
+grid,BoW,LogReg,0.982,0.992,0.872,0.929,965,1,19,130,0.947,"{'classifier__C': 10, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",16,1.07
+grid,BoW,LinearSVC,0.984,1.0,0.879,0.936,966,0,18,131,0.943,"{'classifier__C': 0.1, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",16,3.37
+grid,BoW,SVC_RBF,0.981,1.0,0.859,0.924,966,0,21,128,0.938,"{'classifier__C': 10, 'classifier__gamma': 'scale', 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",36,35.57
+grid,BoW,RandomForest,0.981,1.0,0.859,0.924,966,0,21,128,0.941,"{'classifier__max_depth': None, 'classifier__n_estimators': 300, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",16,30.2
+grid,BoW,kNN,0.975,0.992,0.819,0.897,965,1,27,122,0.901,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",48,8.15
+grid,BoW,ExtraTrees,0.979,1.0,0.846,0.916,966,0,23,126,0.923,"{'classifier__max_depth': 50, 'classifier__n_estimators': 100, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",16,44.36
+grid,TF-IDF,NaiveBayes,0.982,0.964,0.899,0.931,961,5,15,134,0.949,"{'classifier__alpha': 0.01, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",16,1.21
+grid,TF-IDF,LogReg,0.981,0.951,0.906,0.928,959,7,14,135,0.944,"{'classifier__C': 10, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",16,1.95
+grid,TF-IDF,LinearSVC,0.981,0.964,0.893,0.927,961,5,16,133,0.951,"{'classifier__C': 10, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2)}",16,1.88
+grid,TF-IDF,SVC_RBF,0.982,0.985,0.879,0.929,964,2,18,131,0.95,"{'classifier__C': 100, 'classifier__gamma': 0.1, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1)}",36,18.57
+grid,TF-IDF,RandomForest,0.984,1.0,0.879,0.936,966,0,18,131,0.944,"{'classifier__max_depth': None, 'classifier__n_estimators': 300, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",16,13.32
+grid,TF-IDF,kNN,0.969,0.983,0.779,0.869,964,2,33,116,0.901,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2)}",48,3.78
+grid,TF-IDF,ExtraTrees,0.978,1.0,0.839,0.912,966,0,24,125,0.932,"{'classifier__max_depth': None, 'classifier__n_estimators': 300, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1)}",16,28.21
+grid,TF-IDF-char,NaiveBayes,0.982,0.951,0.913,0.932,959,7,13,136,0.947,"{'classifier__alpha': 0.1, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (2, 4)}",16,3.17
+grid,TF-IDF-char,LogReg,0.987,0.993,0.913,0.951,965,1,13,136,0.958,"{'classifier__C': 10, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (2, 4)}",16,3.83
+grid,TF-IDF-char,LinearSVC,0.988,1.0,0.913,0.954,966,0,13,136,0.964,"{'classifier__C': 1, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (2, 4)}",16,3.58
+grid,TF-IDF-char,SVC_RBF,0.987,1.0,0.899,0.947,966,0,15,134,0.964,"{'classifier__C': 10, 'classifier__gamma': 0.1, 'vectorizer__min_df': 1, 'vectorizer__ngram_range': (2, 4)}",36,79.46
+grid,TF-IDF-char,RandomForest,0.987,1.0,0.899,0.947,966,0,15,134,0.952,"{'classifier__max_depth': 50, 'classifier__n_estimators': 300, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (3, 5)}",16,20.11
+grid,TF-IDF-char,kNN,0.974,0.955,0.846,0.897,960,6,23,126,0.927,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (2, 4)}",48,11.19
+grid,TF-IDF-char,ExtraTrees,0.984,1.0,0.879,0.936,966,0,18,131,0.954,"{'classifier__max_depth': 50, 'classifier__n_estimators': 100, 'vectorizer__min_df': 2, 'vectorizer__ngram_range': (2, 4)}",16,32.8
+grid,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,0.884,{'classifier__var_smoothing': 1e-09},4,0.24
+grid,Word2Vec,LogReg,0.964,0.826,0.926,0.873,937,29,11,138,0.889,{'classifier__C': 1},4,0.26
+grid,Word2Vec,LinearSVC,0.965,0.831,0.926,0.876,938,28,11,138,0.883,{'classifier__C': 0.1},4,0.31
+grid,Word2Vec,SVC_RBF,0.985,0.985,0.899,0.94,964,2,15,134,0.953,"{'classifier__C': 10, 'classifier__gamma': 'scale'}",9,3.35
+grid,Word2Vec,RandomForest,0.983,0.964,0.906,0.934,961,5,14,135,0.946,"{'classifier__max_depth': None, 'classifier__n_estimators': 300}",4,10.23
+grid,Word2Vec,kNN,0.981,0.964,0.893,0.927,961,5,16,133,0.942,"{'classifier__metric': 'euclidean', 'classifier__n_neighbors': 11, 'classifier__weights': 'distance'}",12,0.65
+grid,Word2Vec,ExtraTrees,0.984,0.985,0.893,0.937,964,2,16,133,0.943,"{'classifier__max_depth': None, 'classifier__n_estimators': 100}",4,2.37
+grid,Doc2Vec,NaiveBayes,0.937,0.723,0.859,0.785,917,49,21,128,0.773,{'classifier__var_smoothing': 1e-09},4,0.17
+grid,Doc2Vec,LogReg,0.97,0.871,0.906,0.888,946,20,14,135,0.9,{'classifier__C': 0.1},4,0.21
+grid,Doc2Vec,LinearSVC,0.967,0.859,0.899,0.879,944,22,15,134,0.896,{'classifier__C': 0.01},4,0.31
+grid,Doc2Vec,SVC_RBF,0.982,0.964,0.899,0.931,961,5,15,134,0.944,"{'classifier__C': 1, 'classifier__gamma': 'scale'}",9,3.49
+grid,Doc2Vec,RandomForest,0.98,0.97,0.879,0.923,962,4,18,131,0.932,"{'classifier__max_depth': None, 'classifier__n_estimators': 300}",4,11.8
+grid,Doc2Vec,kNN,0.978,0.919,0.913,0.916,954,12,13,136,0.911,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 3, 'classifier__weights': 'distance'}",12,0.53
+grid,Doc2Vec,ExtraTrees,0.981,1.0,0.859,0.924,966,0,21,128,0.934,"{'classifier__max_depth': None, 'classifier__n_estimators': 100}",4,3.04
+grid,GloVe,NaiveBayes,0.901,0.589,0.866,0.701,876,90,20,129,0.732,{'classifier__var_smoothing': 0.001},4,0.2
+grid,GloVe,LogReg,0.915,0.622,0.926,0.744,882,84,11,138,0.752,{'classifier__C': 0.1},4,0.23
+grid,GloVe,LinearSVC,0.917,0.63,0.926,0.75,885,81,11,138,0.75,{'classifier__C': 0.1},4,0.3
+grid,GloVe,SVC_RBF,0.985,0.985,0.899,0.94,964,2,15,134,0.935,"{'classifier__C': 10, 'classifier__gamma': 'scale'}",9,3.61
+grid,GloVe,RandomForest,0.97,1.0,0.779,0.875,966,0,33,116,0.881,"{'classifier__max_depth': None, 'classifier__n_estimators': 300}",4,11.13
+grid,GloVe,kNN,0.97,0.871,0.906,0.888,946,20,14,135,0.894,"{'classifier__metric': 'cosine', 'classifier__n_neighbors': 3, 'classifier__weights': 'distance'}",12,0.66
+grid,GloVe,ExtraTrees,0.962,1.0,0.718,0.836,966,0,42,107,0.864,"{'classifier__max_depth': None, 'classifier__n_estimators': 300}",4,3.57
+optuna,BoW,NaiveBayes,0.985,0.971,0.913,0.941,962,4,13,136,0.95,"{'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2), 'classifier__alpha': 0.5600994137987311}",30,2.69
+optuna,BoW,LogReg,0.985,0.993,0.893,0.94,965,1,16,133,0.947,"{'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1), 'classifier__C': 9.846738873614559}",30,2.56
+optuna,BoW,LinearSVC,0.984,1.0,0.879,0.936,966,0,18,131,0.946,"{'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 2), 'classifier__C': 0.23530224973320746}",30,2.81
+optuna,BoW,SVC_RBF,0.982,1.0,0.866,0.928,966,0,20,129,0.941,"{'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 2), 'classifier__C': 2.92043384718141, 'classifier__gamma': 0.06672367170464207}",30,14.84
+optuna,BoW,RandomForest,0.98,1.0,0.852,0.92,966,0,22,127,0.941,"{'vectorizer__min_df': 3, 'vectorizer__ngram_range': (1, 2), 'classifier__n_estimators': 109, 'classifier__max_depth': 50, 'classifier__min_samples_leaf': 1}",30,28.24
+optuna,BoW,kNN,0.978,0.984,0.846,0.91,964,2,23,126,0.896,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (1, 1), 'classifier__n_neighbors': 7, 'classifier__weights': 'distance', 'classifier__metric': 'cosine'}",30,3.2
+optuna,BoW,ExtraTrees,0.979,0.938,0.906,0.922,957,9,14,135,0.935,"{'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1), 'classifier__n_estimators': 206, 'classifier__max_depth': 100, 'classifier__min_samples_leaf': 2}",30,43.3
+optuna,TF-IDF,NaiveBayes,0.983,0.978,0.893,0.933,963,3,16,133,0.94,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (1, 2), 'classifier__alpha': 0.07628462393650473}",30,2.23
+optuna,TF-IDF,LogReg,0.983,0.971,0.899,0.934,962,4,15,134,0.949,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (1, 2), 'classifier__C': 168.28118566577837}",30,2.86
+optuna,TF-IDF,LinearSVC,0.981,0.964,0.893,0.927,961,5,16,133,0.951,"{'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 2), 'classifier__C': 8.378408296524636}",30,2.84
+optuna,TF-IDF,SVC_RBF,0.982,0.985,0.879,0.929,964,2,18,131,0.951,"{'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1), 'classifier__C': 731.7150610156626, 'classifier__gamma': 0.05791564658375359}",30,15.94
+optuna,TF-IDF,RandomForest,0.984,1.0,0.879,0.936,966,0,18,131,0.946,"{'vectorizer__min_df': 2, 'vectorizer__ngram_range': (1, 1), 'classifier__n_estimators': 285, 'classifier__max_depth': None, 'classifier__min_samples_leaf': 1}",30,42.41
+optuna,TF-IDF,kNN,0.974,0.976,0.826,0.895,963,3,26,123,0.9,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (1, 1), 'classifier__n_neighbors': 16, 'classifier__weights': 'distance', 'classifier__metric': 'cosine'}",30,3.22
+optuna,TF-IDF,ExtraTrees,0.981,0.971,0.886,0.926,962,4,17,132,0.948,"{'vectorizer__min_df': 1, 'vectorizer__ngram_range': (1, 1), 'classifier__n_estimators': 268, 'classifier__max_depth': 100, 'classifier__min_samples_leaf': 2}",30,32.4
+optuna,TF-IDF-char,NaiveBayes,0.982,0.945,0.919,0.932,958,8,12,137,0.951,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 5), 'classifier__alpha': 0.046587158101604714}",30,10.4
+optuna,TF-IDF-char,LogReg,0.99,1.0,0.926,0.962,966,0,11,138,0.96,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 5), 'classifier__C': 84.52811467849888}",30,11.27
+optuna,TF-IDF-char,LinearSVC,0.988,1.0,0.913,0.954,966,0,13,136,0.965,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 5), 'classifier__C': 8.712980210436903}",30,12.06
+optuna,TF-IDF-char,SVC_RBF,0.988,1.0,0.913,0.954,966,0,13,136,0.965,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 5), 'classifier__C': 29.465020563537493, 'classifier__gamma': 0.054051619714812184}",30,118.73
+optuna,TF-IDF-char,RandomForest,0.989,0.993,0.926,0.958,965,1,11,138,0.957,"{'vectorizer__min_df': 4, 'vectorizer__ngram_range': (2, 5), 'classifier__n_estimators': 341, 'classifier__max_depth': None, 'classifier__min_samples_leaf': 2}",30,77.08
+optuna,TF-IDF-char,kNN,0.977,0.956,0.866,0.908,960,6,20,129,0.928,"{'vectorizer__min_df': 3, 'vectorizer__ngram_range': (2, 4), 'classifier__n_neighbors': 3, 'classifier__weights': 'distance', 'classifier__metric': 'cosine'}",30,11.66
+optuna,TF-IDF-char,ExtraTrees,0.987,1.0,0.899,0.947,966,0,15,134,0.956,"{'vectorizer__min_df': 2, 'vectorizer__ngram_range': (2, 4), 'classifier__n_estimators': 205, 'classifier__max_depth': 100, 'classifier__min_samples_leaf': 2}",30,63.44
+optuna,Word2Vec,NaiveBayes,0.958,0.811,0.893,0.85,935,31,16,133,0.884,{'classifier__var_smoothing': 9.915644566638397e-08},30,4.09
+optuna,Word2Vec,LogReg,0.965,0.835,0.919,0.875,939,27,12,137,0.892,{'classifier__C': 0.0195172246414495},30,4.33
+optuna,Word2Vec,LinearSVC,0.966,0.836,0.926,0.879,939,27,11,138,0.887,{'classifier__C': 0.020636705330064384},30,5.0
+optuna,Word2Vec,SVC_RBF,0.986,0.993,0.899,0.944,965,1,15,134,0.954,"{'classifier__C': 5.342937261279771, 'classifier__gamma': 0.014618962793704957}",30,14.93
+optuna,Word2Vec,RandomForest,0.978,0.925,0.906,0.915,955,11,14,135,0.949,"{'classifier__n_estimators': 264, 'classifier__max_depth': 20, 'classifier__min_samples_leaf': 3}",30,79.3
+optuna,Word2Vec,kNN,0.979,0.95,0.893,0.92,959,7,16,133,0.943,"{'classifier__n_neighbors': 20, 'classifier__weights': 'distance', 'classifier__metric': 'euclidean'}",30,4.96
+optuna,Word2Vec,ExtraTrees,0.984,0.971,0.906,0.938,962,4,14,135,0.951,"{'classifier__n_estimators': 223, 'classifier__max_depth': 20, 'classifier__min_samples_leaf': 3}",30,25.3
+optuna,Doc2Vec,NaiveBayes,0.939,0.731,0.859,0.79,919,47,21,128,0.777,{'classifier__var_smoothing': 0.008009105123658305},30,3.81
+optuna,Doc2Vec,LogReg,0.969,0.865,0.906,0.885,945,21,14,135,0.905,{'classifier__C': 0.010907785690006134},30,4.18
+optuna,Doc2Vec,LinearSVC,0.967,0.854,0.906,0.879,943,23,14,135,0.899,{'classifier__C': 0.004207988669606638},30,4.67
+optuna,Doc2Vec,SVC_RBF,0.985,0.978,0.906,0.941,963,3,14,135,0.939,"{'classifier__C': 6.645280743114915, 'classifier__gamma': 0.0047601471247944345}",30,13.24
+optuna,Doc2Vec,RandomForest,0.979,0.963,0.879,0.919,961,5,18,131,0.937,"{'classifier__n_estimators': 126, 'classifier__max_depth': None, 'classifier__min_samples_leaf': 2}",30,73.52
+optuna,Doc2Vec,kNN,0.979,0.992,0.852,0.917,965,1,22,127,0.914,"{'classifier__n_neighbors': 1, 'classifier__weights': 'uniform', 'classifier__metric': 'euclidean'}",30,4.75
+optuna,Doc2Vec,ExtraTrees,0.979,0.963,0.879,0.919,961,5,18,131,0.944,"{'classifier__n_estimators': 229, 'classifier__max_depth': None, 'classifier__min_samples_leaf': 3}",30,25.2
+optuna,GloVe,NaiveBayes,0.901,0.589,0.866,0.701,876,90,20,129,0.732,{'classifier__var_smoothing': 0.0003683599238653211},30,4.09
+optuna,GloVe,LogReg,0.916,0.624,0.926,0.746,883,83,11,138,0.753,{'classifier__C': 0.10740548864116653},30,4.12
+optuna,GloVe,LinearSVC,0.917,0.63,0.926,0.75,885,81,11,138,0.751,{'classifier__C': 0.11820522191423366},30,4.79
+optuna,GloVe,SVC_RBF,0.981,0.985,0.872,0.925,964,2,19,130,0.942,"{'classifier__C': 2.0998445450885925, 'classifier__gamma': 0.020794364816155573}",30,13.95
+optuna,GloVe,RandomForest,0.97,0.975,0.799,0.878,963,3,30,119,0.894,"{'classifier__n_estimators': 349, 'classifier__max_depth': 20, 'classifier__min_samples_leaf': 3}",30,106.67
+optuna,GloVe,kNN,0.973,0.934,0.859,0.895,957,9,21,128,0.901,"{'classifier__n_neighbors': 4, 'classifier__weights': 'uniform', 'classifier__metric': 'cosine'}",30,5.33
+optuna,GloVe,ExtraTrees,0.973,0.992,0.805,0.889,965,1,29,120,0.905,"{'classifier__n_estimators': 321, 'classifier__max_depth': 50, 'classifier__min_samples_leaf': 3}",30,31.93
