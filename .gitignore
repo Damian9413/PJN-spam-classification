@@ -1,0 +1,7 @@
+# dane — polecenie: "Zbioru danych nie dołączajcie"
+data/
+
+# wytrenowane modele (duże pliki)
+models/
+*.model
+*.bin
