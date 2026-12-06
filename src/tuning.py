@@ -49,6 +49,15 @@ CLASSIFIER_GRID = {
         "classifier__n_estimators": [100, 300],                      # liczba drzew
         "classifier__max_depth": [None, 50],                         # maks. głębokość drzewa
     },
+    "kNN": {
+        "classifier__n_neighbors": [3, 5, 11],                       # k = liczba sąsiadów
+        "classifier__weights": ["uniform", "distance"],              # bliżsi sąsiedzi ważniejsi?
+        "classifier__metric": ["euclidean", "cosine"],               # miara odległości
+    },
+    "ExtraTrees": {
+        "classifier__n_estimators": [100, 300],
+        "classifier__max_depth": [None, 50],
+    },
 }
 
 # Dla reprezentacji gęstych Naive Bayes to GaussianNB, który ma inny parametr:
@@ -89,6 +98,16 @@ CLASSIFIER_DISTRIBUTIONS = {
         "classifier__gamma": loguniform(1e-3, 1e1),
     },
     "RandomForest": {
+        "classifier__n_estimators": randint(100, 400),
+        "classifier__max_depth": [None, 20, 50, 100],
+        "classifier__min_samples_leaf": randint(1, 4),
+    },
+    "kNN": {
+        "classifier__n_neighbors": randint(1, 31),
+        "classifier__weights": ["uniform", "distance"],
+        "classifier__metric": ["euclidean", "cosine"],
+    },
+    "ExtraTrees": {
         "classifier__n_estimators": randint(100, 400),
         "classifier__max_depth": [None, 20, 50, 100],
         "classifier__min_samples_leaf": randint(1, 4),

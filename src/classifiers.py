@@ -4,9 +4,10 @@
 
 from typing import Callable
 
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.naive_bayes import GaussianNB, MultinomialNB
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC, LinearSVC
 
 RANDOM_STATE = 42  # stałe ziarno dla modeli z losowością (RandomForest) = powtarzalne wyniki
@@ -42,6 +43,20 @@ def build_random_forest(dense: bool):
     return RandomForestClassifier(class_weight="balanced", random_state=RANDOM_STATE)
 
 
+def build_knn(dense: bool):
+    """k najbliższych sąsiadów: SMS dostaje klasę, która przeważa wśród k najbliższych
+    wiadomości ze zbioru uczącego. Nic się nie "uczy" — zapamiętuje cały zbiór."""
+    # Parametry domyślne sklearn: k=5, odległość euklidesowa. Metrykę (euklidesowa
+    # albo kosinusowa) i k dobiera dopiero strojenie. kNN nie ma class_weight.
+    return KNeighborsClassifier()
+
+
+def build_extra_trees(dense: bool):
+    """Extra Trees (Extremely Randomized Trees): jak las losowy, ale progi podziału
+    w węzłach są losowane, a nie szukane optymalnie -> drzewa bardziej różnorodne."""
+    return ExtraTreesClassifier(class_weight="balanced", random_state=RANDOM_STATE)
+
+
 # Rejestr klasyfikatorów: nazwa -> funkcja budująca
 CLASSIFIERS: dict[str, Callable[[bool], object]] = {
     "NaiveBayes": build_naive_bayes,
@@ -49,4 +64,6 @@ CLASSIFIERS: dict[str, Callable[[bool], object]] = {
     "LinearSVC": build_linear_svc,
     "SVC_RBF": build_svc_rbf,
     "RandomForest": build_random_forest,
+    "kNN": build_knn,
+    "ExtraTrees": build_extra_trees,
 }
