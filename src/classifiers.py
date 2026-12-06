@@ -26,8 +26,8 @@ def build_logreg(dense: bool):
 
 def build_linear_svc(dense: bool):
     """Liniowy SVM: prosta granica z jak największym marginesem między klasami."""
-    # max_iter=5000: przy dużym C optymalizator potrzebuje więcej kroków, żeby się zbiec
-    return LinearSVC(class_weight="balanced", max_iter=5000)
+    # max_iter=20000: przy dużym C optymalizator potrzebuje więcej kroków, żeby się zbiec
+    return LinearSVC(class_weight="balanced", max_iter=20000)
 
 
 def build_svc_rbf(dense: bool):

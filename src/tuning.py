@@ -67,7 +67,8 @@ VECTORIZER_DISTRIBUTIONS = {
 CLASSIFIER_DISTRIBUTIONS = {
     "NaiveBayes": {"classifier__alpha": loguniform(1e-3, 1)},
     "LogReg": {"classifier__C": loguniform(1e-2, 1e3)},
-    "LinearSVC": {"classifier__C": loguniform(1e-3, 1e2)},
+    # Górna granica 10 (jak w siatce): przy C > 10 LinearSVC na BoW nie zbiegał się
+    "LinearSVC": {"classifier__C": loguniform(1e-3, 1e1)},
     "SVC_RBF": {
         "classifier__C": loguniform(1e-1, 1e3),
         "classifier__gamma": loguniform(1e-3, 1e1),
