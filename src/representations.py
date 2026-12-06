@@ -7,6 +7,8 @@ from typing import Callable
 
 from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
+from src.embeddings import Doc2VecVectorizer, Word2VecVectorizer
+
 
 @dataclass(frozen=True)
 class Representation:
@@ -27,8 +29,20 @@ def build_tfidf() -> TfidfVectorizer:
     return TfidfVectorizer(ngram_range=(1, 2), min_df=2)
 
 
-# Rejestr reprezentacji — Word2Vec i Doc2Vec dopiszemy tutaj (z dense=True)
+def build_word2vec() -> Word2VecVectorizer:
+    """Word2Vec (skip-gram, 100 wymiarów) + średnia wektorów słów."""
+    return Word2VecVectorizer(vector_size=100, window=5, min_count=2, sg=1, epochs=20)
+
+
+def build_doc2vec() -> Doc2VecVectorizer:
+    """Doc2Vec PV-DBOW (dm=0), 100 wymiarów."""
+    return Doc2VecVectorizer(vector_size=100, min_count=2, epochs=40, dm=0)
+
+
+# Rejestr reprezentacji: 2 rzadkie + 2 gęste (wymaganie poziomu 4.0)
 REPRESENTATIONS: dict[str, Representation] = {
     "BoW": Representation(build=build_bow, dense=False),
     "TF-IDF": Representation(build=build_tfidf, dense=False),
+    "Word2Vec": Representation(build=build_word2vec, dense=True),
+    "Doc2Vec": Representation(build=build_doc2vec, dense=True),
 }

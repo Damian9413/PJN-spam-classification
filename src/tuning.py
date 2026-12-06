@@ -46,6 +46,12 @@ CLASSIFIER_GRID = {
     },
 }
 
+# Dla reprezentacji gęstych Naive Bayes to GaussianNB, który ma inny parametr:
+# var_smoothing = ile dodać do wariancji cech (wygładzanie, chroni przed dzieleniem przez ~0)
+DENSE_CLASSIFIER_GRID = {
+    "NaiveBayes": {"classifier__var_smoothing": [1e-9, 1e-7, 1e-5, 1e-3]},
+}
+
 # ---------------------------------------------------------------------------
 # RANDOM SEARCH: szerokie zakresy, z których losujemy RANDOM_SEARCH_ITER zestawów
 # loguniform(a, b): losuje równomiernie w skali logarytmicznej, czyli tak samo
@@ -81,19 +87,36 @@ CLASSIFIER_DISTRIBUTIONS = {
 }
 
 
-def get_search_space(method: str, rep_name: str, clf_name: str) -> dict:
-    """Łączy przestrzeń parametrów wektoryzatora i klasyfikatora w jeden słownik."""
+DENSE_CLASSIFIER_DISTRIBUTIONS = {
+    "NaiveBayes": {"classifier__var_smoothing": loguniform(1e-10, 1e-2)},
+}
+
+
+def get_search_space(method: str, rep_name: str, clf_name: str, dense: bool) -> dict:
+    """Łączy przestrzeń parametrów wektoryzatora i klasyfikatora w jeden słownik.
+
+    Dla reprezentacji gęstych wektoryzatora nie stroimy (wektory liczymy raz,
+    przed strojeniem), więc VECTORIZER_* nie ma dla nich wpisów.
+    """
     if method == "grid":
-        return {**VECTORIZER_GRID.get(rep_name, {}), **CLASSIFIER_GRID[clf_name]}
-    return {**VECTORIZER_DISTRIBUTIONS.get(rep_name, {}), **CLASSIFIER_DISTRIBUTIONS[clf_name]}
+        vectorizer_space = VECTORIZER_GRID.get(rep_name, {})
+        classifier_space = CLASSIFIER_GRID[clf_name]
+        if dense:
+            classifier_space = DENSE_CLASSIFIER_GRID.get(clf_name, classifier_space)
+    else:
+        vectorizer_space = VECTORIZER_DISTRIBUTIONS.get(rep_name, {})
+        classifier_space = CLASSIFIER_DISTRIBUTIONS[clf_name]
+        if dense:
+            classifier_space = DENSE_CLASSIFIER_DISTRIBUTIONS.get(clf_name, classifier_space)
+    return {**vectorizer_space, **classifier_space}
     # {**a, **b} = nowy słownik ze wszystkimi kluczami z a i b
 
 
-def build_search(method: str, pipeline: Pipeline, rep_name: str, clf_name: str):
+def build_search(method: str, pipeline: Pipeline, rep_name: str, clf_name: str, dense: bool):
     """Tworzy obiekt GridSearchCV albo RandomizedSearchCV dla danego pipeline'u."""
     # StratifiedKFold: każdy z 5 foldów ma te same proporcje spam/ham
     cv = StratifiedKFold(n_splits=CV_FOLDS, shuffle=True, random_state=RANDOM_STATE)
-    space = get_search_space(method, rep_name, clf_name)
+    space = get_search_space(method, rep_name, clf_name, dense)
 
     if method == "grid":
         return GridSearchCV(pipeline, space, cv=cv, scoring=SCORING, n_jobs=-1)

@@ -8,7 +8,7 @@ from sklearn.dummy import DummyClassifier
 
 from src.data_loader import load_dataset, split_dataset
 from src.evaluation import evaluate
-from src.experiment import run_experiment
+from src.experiment import prepare_features, run_experiment
 from src.preprocessing import TextPreprocessor
 from src.reporting import (
     save_class_distribution_plot,
@@ -49,10 +49,15 @@ def main() -> None:
     dummy.fit(train_df["clean"], train_df["y"])
     print("\nDummy:", evaluate(dummy, test_df["clean"], test_df["y"]))
 
-    # 6. Wszystkie reprezentacje x wszystkie klasyfikatory x każda metoda strojenia
+    # 6. Wektory dla każdej reprezentacji (gęste liczymy raz, przed strojeniem)
+    features = prepare_features(train_df, test_df)
+
+    # 7. Wszystkie reprezentacje x wszystkie klasyfikatory x każda metoda strojenia
     all_results = []
     for method in TUNING_METHODS:
-        all_results.append(run_experiment(train_df, test_df, method, CM_DIR))
+        all_results.append(
+            run_experiment(features, train_df["y"], test_df["y"], method, CM_DIR)
+        )
 
     results = pd.concat(all_results, ignore_index=True)   # sklej tabele w jedną
     results.to_csv(RESULTS_DIR / "results.csv", index=False)
