@@ -1,5 +1,5 @@
 # Moduł uruchamiający eksperyment: każdy klasyfikator na każdej reprezentacji,
-# dla wybranej metody strojenia ("default", "random" albo "grid").
+# dla wybranej metody strojenia ("default", "random", "grid" albo "optuna").
 # Wynik: jedna tabela z metrykami + macierz pomyłek (PNG) dla każdego połączenia.
 
 import time

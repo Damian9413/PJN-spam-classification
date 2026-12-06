@@ -22,7 +22,8 @@ DATA_PATH = Path("data") / "SMSSpamCollection"
 RESULTS_DIR = Path("results")
 DATASET_DIR = RESULTS_DIR / "dataset"            # artefakty do rozdziału o zbiorze danych
 CM_DIR = RESULTS_DIR / "confusion_matrices"     # macierze pomyłek: podfolder na każdą metodę
-TUNING_METHODS = ["default", "random", "grid"]  # domyślne parametry, random search, grid search
+# domyślne parametry, random search, grid search, Optuna (TPE)
+TUNING_METHODS = ["default", "random", "grid", "optuna"]
 
 
 def main() -> None:
