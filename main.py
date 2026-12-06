@@ -7,8 +7,9 @@ from src.reporting import (
     save_class_distribution_plot,
     save_dataset_stats,
     save_preprocessing_examples,
-    save_vocabulary_size,
+    save_vocabulary_size, save_split_stats,
 )
+from src.data_loader import load_dataset, split_dataset
 
 DATA_PATH = Path("data") / "SMSSpamCollection"
 RESULTS_DIR = Path("results")
@@ -29,6 +30,10 @@ def main() -> None:
     print(save_preprocessing_examples(df, DATASET_DIR))
     save_class_distribution_plot(df, DATASET_DIR)
     print(f"\nZapisano pliki do: {DATASET_DIR}")
+
+    # 4. Podział na zbiór uczący i testowy (stratyfikowany)
+    train_df, test_df = split_dataset(df)
+    print(save_split_stats(train_df, test_df, DATASET_DIR))
 
 
 if __name__ == "__main__":
