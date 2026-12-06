@@ -98,8 +98,10 @@ def save_f1_heatmap(results: pd.DataFrame, out_dir: Path) -> None:
     """Mapa cieplna F1 (reprezentacja x klasyfikator), osobny panel na metodę strojenia."""
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # Siatka 2 x 2 paneli (4 metody); vmin wspólne, dopasowane do najsłabszego wyniku
-    vmin = max(0.5, np.floor(results["f1"].min() * 20) / 20)   # zaokrąglone w dół do 0.05
+    # Siatka 2 x 2 paneli (4 metody). Skala wspólna 0.70-0.96: różnice w czołówce
+    # są małe, więc szeroka skala zlewałaby je w jeden kolor. Wartości poniżej 0.70
+    # (kNN z parametrami domyślnymi) dostają najjaśniejszy kolor, liczba w komórce zostaje.
+    vmin, vmax = 0.70, 0.96
     fig, axes = plt.subplots(2, 2, figsize=(16, 11))
     for ax, method in zip(axes.flat, METHOD_ORDER):
         part = results[results["tuning"] == method]
@@ -107,7 +109,7 @@ def save_f1_heatmap(results: pd.DataFrame, out_dir: Path) -> None:
         grid = grid.reindex(index=REP_ORDER, columns=CLF_ORDER)
 
         # vmin/vmax wspólne dla wszystkich paneli, żeby kolory dało się porównać
-        image = ax.imshow(grid.values, cmap="Blues", vmin=vmin, vmax=0.95)
+        image = ax.imshow(grid.values, cmap="Blues", vmin=vmin, vmax=vmax)
         ax.set_xticks(range(len(CLF_ORDER)), CLF_ORDER, rotation=30, ha="right")
         ax.set_yticks(range(len(REP_ORDER)), REP_ORDER)
         ax.set_title(f"F1 — {METHOD_LABELS[method]}")
@@ -116,7 +118,7 @@ def save_f1_heatmap(results: pd.DataFrame, out_dir: Path) -> None:
         for i in range(len(REP_ORDER)):
             for j in range(len(CLF_ORDER)):
                 value = grid.values[i, j]
-                color = "white" if value > 0.9 else "black"   # czytelność na ciemnym tle
+                color = "white" if value > 0.91 else "black"   # czytelność na ciemnym tle
                 ax.text(j, i, f"{value:.3f}", ha="center", va="center", color=color, fontsize=9)
 
     fig.subplots_adjust(hspace=0.35)   # odstęp, żeby podpisy osi nie nachodziły na tytuły
