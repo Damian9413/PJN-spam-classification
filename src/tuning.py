@@ -29,6 +29,11 @@ VECTORIZER_GRID = {
         "vectorizer__min_df": [1, 2],
         "vectorizer__ngram_range": [(1, 1), (1, 2)],
     },
+    # TF-IDF znakowy: ngram_range to długości n-gramów ZNAKÓW, nie słów
+    "TF-IDF-char": {
+        "vectorizer__min_df": [1, 2],
+        "vectorizer__ngram_range": [(2, 4), (3, 5)],
+    },
 }
 
 # Parametry klasyfikatorów
@@ -67,6 +72,10 @@ VECTORIZER_DISTRIBUTIONS = {
     "TF-IDF": {
         "vectorizer__min_df": randint(1, 5),
         "vectorizer__ngram_range": [(1, 1), (1, 2)],
+    },
+    "TF-IDF-char": {
+        "vectorizer__min_df": randint(1, 5),
+        "vectorizer__ngram_range": [(2, 4), (3, 5), (2, 5)],
     },
 }
 
