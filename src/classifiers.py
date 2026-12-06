@@ -26,7 +26,8 @@ def build_logreg(dense: bool):
 
 def build_linear_svc(dense: bool):
     """Liniowy SVM: prosta granica z jak największym marginesem między klasami."""
-    return LinearSVC(class_weight="balanced")
+    # max_iter=5000: przy dużym C optymalizator potrzebuje więcej kroków, żeby się zbiec
+    return LinearSVC(class_weight="balanced", max_iter=5000)
 
 
 def build_svc_rbf(dense: bool):
@@ -36,10 +37,9 @@ def build_svc_rbf(dense: bool):
 
 def build_random_forest(dense: bool):
     """Las losowy: wiele drzew decyzyjnych głosuje nad wynikiem."""
-    # n_jobs=-1: użyj wszystkich rdzeni procesora
-    return RandomForestClassifier(
-        class_weight="balanced", random_state=RANDOM_STATE, n_jobs=-1
-    )
+    # Bez n_jobs=-1: równolegle liczy już samo strojenie (GridSearchCV),
+    # a dwa poziomy równoległości naraz tylko spowalniają komputer
+    return RandomForestClassifier(class_weight="balanced", random_state=RANDOM_STATE)
 
 
 # Rejestr klasyfikatorów: nazwa -> funkcja budująca

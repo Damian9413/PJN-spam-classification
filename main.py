@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+import pandas as pd
+
 from sklearn.dummy import DummyClassifier
 
 from src.data_loader import load_dataset, split_dataset
@@ -19,7 +21,8 @@ from src.reporting import (
 DATA_PATH = Path("data") / "SMSSpamCollection"
 RESULTS_DIR = Path("results")
 DATASET_DIR = RESULTS_DIR / "dataset"            # artefakty do rozdziału o zbiorze danych
-CM_DIR = RESULTS_DIR / "confusion_matrices" / "default"   # macierze pomyłek: parametry domyślne
+CM_DIR = RESULTS_DIR / "confusion_matrices"     # macierze pomyłek: podfolder na każdą metodę
+TUNING_METHODS = ["default", "random", "grid"]  # domyślne parametry, random search, grid search
 
 
 def main() -> None:
@@ -46,10 +49,17 @@ def main() -> None:
     dummy.fit(train_df["clean"], train_df["y"])
     print("\nDummy:", evaluate(dummy, test_df["clean"], test_df["y"]))
 
-    # 6. Wszystkie reprezentacje x wszystkie klasyfikatory (parametry domyślne, bez strojenia)
-    results = run_experiment(train_df, test_df, CM_DIR)
-    results.to_csv(RESULTS_DIR / "results_default.csv", index=False)
-    print(results.sort_values("f1", ascending=False).to_string(index=False))
+    # 6. Wszystkie reprezentacje x wszystkie klasyfikatory x każda metoda strojenia
+    all_results = []
+    for method in TUNING_METHODS:
+        all_results.append(run_experiment(train_df, test_df, method, CM_DIR))
+
+    results = pd.concat(all_results, ignore_index=True)   # sklej tabele w jedną
+    results.to_csv(RESULTS_DIR / "results.csv", index=False)
+
+    # Podgląd: kolumny bez długich best_params, posortowane od najlepszego F1
+    preview = results.drop(columns=["best_params"]).sort_values("f1", ascending=False)
+    print(preview.to_string(index=False))
 
 
 if __name__ == "__main__":

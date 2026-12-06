@@ -1,4 +1,5 @@
-# Moduł uruchamiający eksperyment: każdy klasyfikator na każdej reprezentacji.
+# Moduł uruchamiający eksperyment: każdy klasyfikator na każdej reprezentacji,
+# dla wybranej metody strojenia ("default", "random" albo "grid").
 # Wynik: jedna tabela z metrykami + macierz pomyłek (PNG) dla każdego połączenia.
 
 import time
@@ -10,6 +11,7 @@ from sklearn.pipeline import Pipeline
 from src.classifiers import CLASSIFIERS
 from src.evaluation import evaluate, save_confusion_matrix
 from src.representations import REPRESENTATIONS
+from src.tuning import build_search
 
 
 def build_pipeline(rep_name: str, clf_name: str) -> Pipeline:
@@ -22,32 +24,52 @@ def build_pipeline(rep_name: str, clf_name: str) -> Pipeline:
     ])
 
 
+def fit_model(method: str, rep_name: str, clf_name: str, X_train, y_train):
+    """Uczy model wybraną metodą. Zwraca (nauczony model, info o strojeniu)."""
+    pipeline = build_pipeline(rep_name, clf_name)
+
+    if method == "default":
+        pipeline.fit(X_train, y_train)            # parametry domyślne, bez strojenia
+        return pipeline, {"cv_f1": None, "best_params": "", "n_candidates": 1}
+
+    search = build_search(method, pipeline, rep_name, clf_name)
+    search.fit(X_train, y_train)   # CV na treningu, potem refit najlepszego na CAŁYM treningu
+    info = {
+        "cv_f1": round(search.best_score_, 3),        # średnie F1 z 5 foldów dla zwycięzcy
+        "best_params": str(search.best_params_),       # wybrane hiperparametry
+        "n_candidates": len(search.cv_results_["params"]),  # ile zestawów sprawdzono
+    }
+    return search.best_estimator_, info                # best_estimator_ = gotowy pipeline
+
+
 def run_experiment(
-    train_df: pd.DataFrame, test_df: pd.DataFrame, cm_dir: Path
+    train_df: pd.DataFrame, test_df: pd.DataFrame, method: str, cm_dir: Path
 ) -> pd.DataFrame:
-    """Uczy i ocenia wszystkie połączenia reprezentacja x klasyfikator."""
+    """Uczy i ocenia wszystkie połączenia reprezentacja x klasyfikator jedną metodą."""
     rows = []
     for rep_name in REPRESENTATIONS:          # pętla po reprezentacjach
         for clf_name in CLASSIFIERS:          # pętla po klasyfikatorach
-            pipeline = build_pipeline(rep_name, clf_name)
+            start = time.perf_counter()       # start stopera
+            model, info = fit_model(
+                method, rep_name, clf_name, train_df["clean"], train_df["y"]
+            )
+            fit_seconds = time.perf_counter() - start   # czas uczenia + strojenia
 
-            start = time.perf_counter()                       # start stopera
-            pipeline.fit(train_df["clean"], train_df["y"])    # fit TYLKO na treningu
-            fit_seconds = time.perf_counter() - start          # ile trwało uczenie
+            # Test oglądamy raz: dopiero tutaj, na już wybranym modelu
+            metrics = evaluate(model, test_df["clean"], test_df["y"])
 
-            metrics = evaluate(pipeline, test_df["clean"], test_df["y"])
-
-            # Nazwa pliku bez znaków specjalnych, np. "tf-idf_logreg.png"
+            # Nazwa pliku bez znaków specjalnych, np. "tfidf_logreg.png"
             file_name = f"{rep_name}_{clf_name}".lower().replace("-", "") + ".png"
             save_confusion_matrix(
                 metrics["confusion_matrix"],
-                title=f"{rep_name} + {clf_name}",
-                path=cm_dir / file_name,
+                title=f"{rep_name} + {clf_name} ({method})",
+                path=cm_dir / method / file_name,
             )
 
             # Macierz pomyłek rozbijamy na 4 liczby, żeby zmieściła się w tabeli
             tn, fp, fn, tp = metrics["confusion_matrix"].ravel()
             rows.append({
+                "tuning": method,
                 "representation": rep_name,
                 "classifier": clf_name,
                 "accuracy": round(metrics["accuracy"], 3),
@@ -55,8 +77,10 @@ def run_experiment(
                 "recall": round(metrics["recall"], 3),
                 "f1": round(metrics["f1"], 3),
                 "TN": tn, "FP": fp, "FN": fn, "TP": tp,
+                **info,                                   # cv_f1, best_params, n_candidates
                 "fit_seconds": round(fit_seconds, 2),
             })
-            print(f"{rep_name:8s} + {clf_name:13s} F1 = {metrics['f1']:.3f}")
+            print(f"[{method:7s}] {rep_name:8s} + {clf_name:13s} "
+                  f"F1 = {metrics['f1']:.3f}  ({fit_seconds:.1f} s)")
 
     return pd.DataFrame(rows)
