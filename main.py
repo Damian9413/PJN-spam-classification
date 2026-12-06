@@ -1,8 +1,8 @@
 from pathlib import Path
 
-from src.data_loader import load_dataset  # nasza funkcja z pliku src/data_loader.py
+from src.data_loader import load_dataset
+from src.preprocessing import TextPreprocessor
 
-# Ścieżka do zbioru; operator "/" na Path skleja ścieżki niezależnie od systemu.
 DATA_PATH = Path("data") / "SMSSpamCollection"
 
 
@@ -11,11 +11,17 @@ def main() -> None:
 
     # Sprawdzenie zbioru: liczba wiadomości i rozkład klas
     print(f"Liczba wiadomości: {len(df)}")
-    print(df["y"].value_counts())                         # liczebność: ile ham (0), ile spam (1)
-    print(df["y"].value_counts(normalize=True).round(3))  # to samo jako proporcje
+    print(df["y"].value_counts())
+    print(df["y"].value_counts(normalize=True).round(3))
+
+    # Preprocessing: nowa kolumna 'clean' z oczyszczonym tekstem
+    preprocessor = TextPreprocessor()                 # tworzymy obiekt raz
+    df["clean"] = df["text"].apply(preprocessor.clean)  # .apply = wywołaj clean() na każdym SMS-ie
+
+    # Podgląd: jak tekst wygląda przed i po czyszczeniu (3 przykłady)
+    for original, cleaned in zip(df["text"].head(3), df["clean"].head(3)):
+        print(f"\nPRZED: {original}\nPO:    {cleaned}")
 
 
-# Uruchom main() tylko wtedy, gdy odpalamy ten plik bezpośrednio
-# (a nie gdy ktoś go importuje).
 if __name__ == "__main__":
     main()
