@@ -85,24 +85,7 @@ def save_class_distribution_plot(df: pd.DataFrame, out_dir: Path) -> None:
     fig.savefig(out_dir / "class_distribution.png", dpi=150)    # dpi=150: ostre w PDF
     plt.close(fig)  # zamknij wykres, żeby nie zajmował pamięci
 
-    def save_split_stats(
-            train_df: pd.DataFrame, test_df: pd.DataFrame, out_dir: Path
-    ) -> pd.DataFrame:
-        """Zapisuje liczebność zbioru uczącego i testowego oraz udział spamu w każdym."""
-        out_dir.mkdir(parents=True, exist_ok=True)
 
-        rows = []
-        for name, part in [("train", train_df), ("test", test_df)]:
-            rows.append({
-                "split": name,
-                "count": len(part),  # liczba wiadomości
-                "spam": int(part["y"].sum()),  # suma jedynek = liczba spamu
-                "spam_share": round(part["y"].mean(), 3),  # średnia z 0/1 = udział spamu
-            })
-
-        stats = pd.DataFrame(rows)  # lista słowników -> tabela (klucze = kolumny)
-        stats.to_csv(out_dir / "split_stats.csv", index=False)
-        return stats
 def save_split_stats(
     train_df: pd.DataFrame, test_df: pd.DataFrame, out_dir: Path
 ) -> pd.DataFrame:
